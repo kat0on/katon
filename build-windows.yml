@@ -1,0 +1,30 @@
+name: Build Katon Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Build EXE
+        run: |
+          python -m PyInstaller --noconfirm --clean --windowed --onefile --name Katon --icon assets/katon.ico --add-data "assets;assets" katon.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Katon-Windows-EXE
+          path: dist/Katon.exe
+          if-no-files-found: error

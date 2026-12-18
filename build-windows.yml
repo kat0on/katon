@@ -1,4 +1,4 @@
-name: Build Katon Windows EXE
+name: .github/workflows/build-windows.yml
 
 on:
   workflow_dispatch:
